@@ -28,11 +28,11 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'Página não encontrada' })).toBeInTheDocument()
   })
 
-  it('lista os 4 projetos em destaque na Home, com link para os detalhes', () => {
+  it('lista os 4 cases em destaque na Home, com link para os detalhes', () => {
     renderAt('/')
     expect(screen.getByRole('heading', { level: 2, name: 'Projetos em destaque' })).toBeInTheDocument()
-    const detail = screen.getByRole('link', { name: /Ver detalhes: Dashboard Executivo/ })
-    expect(detail).toHaveAttribute('href', '/projetos/dashboard-executivo')
+    const detail = screen.getByRole('link', { name: /Ver detalhes: Automação de Processamento Administrativo/ })
+    expect(detail).toHaveAttribute('href', '/projetos/automacao-processamento-administrativo')
     expect(screen.getAllByRole('link', { name: /Ver detalhes:/ })).toHaveLength(4)
   })
 

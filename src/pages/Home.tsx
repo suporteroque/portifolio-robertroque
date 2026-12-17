@@ -7,7 +7,7 @@ import { Card } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
 import { Section } from '@/components/ui/Section'
 import { siteConfig } from '@/config/site.config'
-import { projects } from '@/data/projects'
+import { featuredSlugs, projects } from '@/data/projects'
 import { specialties } from '@/data/specialties'
 import { useI18n } from '@/hooks/useI18n'
 
@@ -80,7 +80,7 @@ export default function Home() {
         }
       >
         <ul className="grid gap-6 md:grid-cols-2">
-          {projects.map((p) => (
+          {projects.filter((p) => featuredSlugs.includes(p.slug)).map((p) => (
             <li key={p.slug}>
               <ProjectCard project={p} />
             </li>

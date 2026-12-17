@@ -46,7 +46,8 @@ Para usar o Formspree: crie um formulário em <https://formspree.io>, copie o en
 | `src/data/about.ts` | Resumo, trajetória e princípios (PT/EN) |
 | `src/data/specialties.ts` | Áreas de atuação |
 | `src/data/technologies.ts` | Tecnologias por grupo |
-| `src/data/projects/*.ts` | Projetos (problema, solução, arquitetura, galeria, código genérico) |
+| `src/data/projects/*.ts` | Cases (problema, solução, arquitetura, telas recriadas, código genérico) e `index.ts` (ordem, destaques) |
+| `src/demos/registry.ts` | Demonstrações interativas; cada case aponta para as suas em `demos: [...]` |
 | `src/i18n/{pt,en}.ts` | Textos da interface |
 
 ## Nome do repositório e `base`

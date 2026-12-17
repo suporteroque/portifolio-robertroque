@@ -9,9 +9,9 @@ import { useI18n } from '@/hooks/useI18n'
 export default function Demo() {
   const { slug } = useParams()
   const { t } = useI18n()
-  const DemoComponent = slug ? demoRegistry[slug] : undefined
+  const entry = slug ? demoRegistry[slug] : undefined
 
-  if (!DemoComponent) {
+  if (!entry) {
     return (
       <Container className="py-24 text-center">
         <p className="text-slate-600 dark:text-slate-400">{t.demo.notFound}</p>
@@ -19,6 +19,7 @@ export default function Demo() {
     )
   }
 
+  const DemoComponent = entry.Component
   return (
     <ErrorBoundary key={slug} title={t.demo.loadError} retryLabel={t.demo.retry}>
       <Suspense

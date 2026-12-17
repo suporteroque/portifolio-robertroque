@@ -1,14 +1,16 @@
 import { ArrowLeft, FlaskConical } from 'lucide-react'
 import { Link, Outlet, useParams } from 'react-router-dom'
-import { findProject } from '@/data/projects'
+import { projectsForDemo } from '@/data/projects'
+import { demoRegistry } from '@/demos/registry'
 import { useI18n } from '@/hooks/useI18n'
 
 /** Moldura das demonstrações: aviso permanente de ambiente fictício e retorno ao portfólio. */
 export default function DemoLayout() {
   const { slug } = useParams()
   const { locale, t } = useI18n()
-  const project = findProject(slug)
-  const backTo = project ? `/projetos/${project.slug}` : '/projetos'
+  const entry = slug ? demoRegistry[slug] : undefined
+  const related = projectsForDemo(slug)[0]
+  const backTo = related ? `/projetos/${related.slug}` : '/projetos'
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -26,9 +28,7 @@ export default function DemoLayout() {
             {t.demo.back}
           </Link>
         </div>
-        {project && (
-          <h1 className="mx-auto max-w-7xl px-4 pb-2 text-base font-semibold sm:px-6">{project.title[locale]}</h1>
-        )}
+        {entry && <h1 className="mx-auto max-w-7xl px-4 pb-2 text-base font-semibold sm:px-6">{entry.title[locale]}</h1>}
       </header>
       <main id="conteudo" className="flex-1">
         <Outlet />

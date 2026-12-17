@@ -1,13 +1,14 @@
 import { ArrowLeft, ArrowRight, Check, Play } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { CodeBlock } from '@/components/projects/CodeBlock'
-import { Gallery } from '@/components/projects/Gallery'
+import { ScreenGallery } from '@/components/projects/ScreenGallery'
 import { Badge } from '@/components/ui/Badge'
 import { ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
 import { Section } from '@/components/ui/Section'
 import { findProject, projects } from '@/data/projects'
+import { demoRegistry } from '@/demos/registry'
 import { useI18n } from '@/hooks/useI18n'
 
 export default function ProjectDetail() {
@@ -31,6 +32,10 @@ export default function ProjectDetail() {
   const previous = projects[(index - 1 + projects.length) % projects.length]
   const next = projects[(index + 1) % projects.length]
   const Icon = project.icon
+  const demos = (project.demos ?? []).flatMap((slug) => {
+    const entry = demoRegistry[slug]
+    return entry ? [{ slug, title: entry.title[locale] }] : []
+  })
 
   return (
     <>
@@ -58,10 +63,19 @@ export default function ProjectDetail() {
           <span className="text-gradient">{project.title[locale]}</span>
         </h1>
         <p className="mt-4 max-w-3xl text-slate-600 dark:text-slate-400">{project.summary[locale]}</p>
-        <ButtonLink to={`/demo/${project.slug}`} size="lg" className="mt-8">
-          <Play size={18} aria-hidden="true" />
-          {t.projectCard.exploreDemo}
-        </ButtonLink>
+        <p className="mt-4 max-w-3xl rounded-xl border border-cyan-500/30 bg-cyan-500/5 px-4 py-3 text-sm text-slate-700 dark:text-slate-300">
+          {t.detail.anonymizedNote}
+        </p>
+        {demos.length > 0 && (
+          <div className="mt-8 flex flex-wrap gap-3">
+            {demos.map((d) => (
+              <ButtonLink key={d.slug} to={`/demo/${d.slug}`} size="lg">
+                <Play size={18} aria-hidden="true" />
+                {t.projectCard.exploreDemo}: {d.title}
+              </ButtonLink>
+            ))}
+          </div>
+        )}
       </Container>
 
       <Section id="contexto" title={t.detail.context}>
@@ -121,8 +135,8 @@ export default function ProjectDetail() {
         </ul>
       </Section>
 
-      <Section id="galeria" title={t.detail.gallery}>
-        <Gallery key={project.slug} images={project.gallery} />
+      <Section id="galeria" title={t.detail.gallery} subtitle={t.detail.screensNote}>
+        <ScreenGallery key={project.slug} screens={project.screens} />
       </Section>
 
       <Section id="desafios" title={t.detail.challenges}>
@@ -149,16 +163,22 @@ export default function ProjectDetail() {
         <CodeBlock title={project.snippet.title[locale]} language={project.snippet.language} code={project.snippet.code} />
       </Section>
 
-      <Container className="pb-12">
-        <div className="rounded-3xl border border-slate-200 bg-linear-to-br from-cyan-500/10 to-violet-500/10 p-8 text-center sm:p-12 dark:border-white/10">
-          <h2 className="text-2xl font-semibold">{t.detail.demoTitle}</h2>
-          <p className="mx-auto mt-3 max-w-xl text-slate-600 dark:text-slate-400">{t.detail.demoText}</p>
-          <ButtonLink to={`/demo/${project.slug}`} size="lg" className="mt-6">
-            <Play size={18} aria-hidden="true" />
-            {t.projectCard.exploreDemo}
-          </ButtonLink>
-        </div>
-      </Container>
+      {demos.length > 0 && (
+        <Container className="pb-12">
+          <div className="rounded-3xl border border-slate-200 bg-linear-to-br from-cyan-500/10 to-violet-500/10 p-8 text-center sm:p-12 dark:border-white/10">
+            <h2 className="text-2xl font-semibold">{t.detail.demoTitle}</h2>
+            <p className="mx-auto mt-3 max-w-xl text-slate-600 dark:text-slate-400">{t.detail.demoText}</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              {demos.map((d) => (
+                <ButtonLink key={d.slug} to={`/demo/${d.slug}`} size="lg" variant="secondary">
+                  <Play size={18} aria-hidden="true" />
+                  {d.title}
+                </ButtonLink>
+              ))}
+            </div>
+          </div>
+        </Container>
+      )}
 
       <Container className="pb-20">
         <nav aria-label={t.projects.title} className="flex flex-wrap justify-between gap-3">

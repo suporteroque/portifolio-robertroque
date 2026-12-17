@@ -2,12 +2,12 @@
 
 Portfólio profissional de desenvolvimento de sistemas, automação, integração de dados e dashboards, com quatro demonstrações interativas que rodam 100% no navegador.
 
-> **Aviso:** todos os projetos exibidos são **conceituais**. As demonstrações usam **exclusivamente dados sintéticos** e não acessam sistemas, bancos ou serviços reais.
+> **Aviso:** os projetos exibidos são **cases baseados em trabalhos reais, descritos de forma anonimizada** (sem nomes de órgãos ou sistemas internos, sem dados e sem regras de negócio). As telas são **recriadas com dados sintéticos** e as demonstrações interativas usam **exclusivamente dados fictícios**; nada acessa sistemas, bancos ou serviços reais.
 
 ## Destaques
 
 - **Interface:** tema escuro (padrão) e claro, português e inglês, responsiva e acessível (auditada com axe-core, sem violações WCAG 2.1 AA).
-- **Catálogo de projetos** com filtros por categoria e tecnologia (persistidos na URL) e páginas de detalhes completas.
+- **Catálogo de 9 cases** (automação, sistemas e dados) com filtros por categoria e tecnologia (persistidos na URL) e páginas de detalhes completas: problema, solução, arquitetura, telas recriadas, desafios, resultados qualitativos e código genérico.
 - **4 demonstrações interativas** independentes, carregadas sob demanda:
   | Demonstração | O que mostra |
   |---|---|
@@ -58,7 +58,7 @@ src/
   pages/        Home, About, Projects, ProjectDetail, Technologies, Contact, Demo
   types/        tipos compartilhados
   utils/        contato, validação, filtros, gerador pseudoaleatório
-public/images/  ilustrações SVG sintéticas
+public/          404.html e favicon
 docs/           documentação
 scripts/        security-scan.mjs
 ```

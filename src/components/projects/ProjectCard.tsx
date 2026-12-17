@@ -1,5 +1,5 @@
 import { ArrowRight, Play } from 'lucide-react'
-import { ProjectImage } from '@/components/projects/ProjectImage'
+import { ScreenMock } from '@/components/projects/ScreenMock'
 import { Badge } from '@/components/ui/Badge'
 import { ButtonLink } from '@/components/ui/Button'
 import { useI18n } from '@/hooks/useI18n'
@@ -9,23 +9,18 @@ export function ProjectCard({ project, headingLevel = 3 }: { project: Project; h
   const { locale, t } = useI18n()
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const title = project.title[locale]
-  const cover = project.gallery[0]
+  const cover = project.screens[0]
+  const demo = project.demos?.[0]
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white/70 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-cyan-400/50 hover:shadow-lg hover:shadow-cyan-500/10 dark:border-white/10 dark:bg-white/3 dark:hover:border-cyan-400/40">
       {cover && (
-        <div className="overflow-hidden border-b border-slate-200 dark:border-white/10">
-          <ProjectImage
-            src={cover.src}
-            alt={cover.alt[locale]}
-            className="transition duration-500 group-hover:scale-[1.03]"
-          />
+        <div className="border-b border-slate-200 bg-slate-100 p-3 dark:border-white/10 dark:bg-slate-950/40">
+          <ScreenMock screen={cover} compact />
         </div>
       )}
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between gap-3">
-          <p className="font-mono text-xs tracking-wide text-cyan-700 uppercase dark:text-cyan-300">
-            {project.categoryLabel[locale]}
-          </p>
+          <p className="font-mono text-xs tracking-wide text-cyan-700 uppercase dark:text-cyan-300">{project.categoryLabel[locale]}</p>
           <Badge>{t.projectCard.conceptual}</Badge>
         </div>
         <Heading className="mt-3 text-lg font-semibold">{title}</Heading>
@@ -38,18 +33,16 @@ export function ProjectCard({ project, headingLevel = 3 }: { project: Project; h
           ))}
         </ul>
         <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink
-            to={`/projetos/${project.slug}`}
-            variant="secondary"
-            aria-label={`${t.projectCard.viewDetails}: ${title}`}
-          >
+          <ButtonLink to={`/projetos/${project.slug}`} variant="secondary" aria-label={`${t.projectCard.viewDetails}: ${title}`}>
             {t.projectCard.viewDetails}
             <ArrowRight size={16} aria-hidden="true" />
           </ButtonLink>
-          <ButtonLink to={`/demo/${project.slug}`} aria-label={`${t.projectCard.exploreDemo}: ${title}`}>
-            <Play size={16} aria-hidden="true" />
-            {t.projectCard.exploreDemo}
-          </ButtonLink>
+          {demo && (
+            <ButtonLink to={`/demo/${demo}`} aria-label={`${t.projectCard.exploreDemo}: ${title}`}>
+              <Play size={16} aria-hidden="true" />
+              {t.projectCard.exploreDemo}
+            </ButtonLink>
+          )}
         </div>
       </div>
     </article>

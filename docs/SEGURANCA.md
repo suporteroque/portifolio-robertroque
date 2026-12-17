@@ -7,8 +7,8 @@ Prioridade absoluta do projeto: nada de informação institucional, pessoal de t
 - Repositório **novo e isolado**: não contém histórico, arquivos ou código de outros projetos, e os projetos originais não foram modificados.
 - **Dados 100% sintéticos**, gerados por código (`demos/*/data.ts`, `utils/random.ts`), com nomes óbvios como "Registro 001". Não há dados reais anonimizados.
 - **Sem backend, sem credenciais, sem `.env`.** O frontend não guarda segredos; o Formspree (opcional) usa um endpoint público.
-- **Imagens**: ilustrações SVG desenhadas para o projeto (`public/images/projects/`), sem screenshots de sistemas.
-- **Textos genéricos**: os projetos são conceituais e não atribuem funcionalidades ou resultados reais. Os trechos de código são exemplos escritos para o portfólio.
+- **Telas**: nenhuma captura de sistema real. As telas dos cases são **recriadas em código** (`components/projects/ScreenMock.tsx`) a partir de especificações com dados sintéticos (`data/projects/*.ts`). Se um dia forem usadas capturas reais, devem ser revisadas e anonimizadas pelo próprio autor antes de entrar no repositório.
+- **Cases anonimizados**: descrevem a arquitetura e as tecnologias de trabalhos reais de forma genérica ("sistema legado", "portal web interno"), sem nomes de órgãos, sistemas internos, regras de negócio ou números reais. Os trechos de código são exemplos escritos para o portfólio. Um teste automatizado (`data/data.test.ts`) bloqueia termos institucionais nos textos dos cases.
 - O resumo profissional não cita órgãos, instituições, cargos internos nem dados funcionais.
 
 ## O que é proibido no repositório

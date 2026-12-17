@@ -29,7 +29,7 @@ export const pt = {
     specialtiesSubtitle: 'Do script ao sistema completo: automação, dados e interfaces.',
     featuredTitle: 'Projetos em destaque',
     featuredSubtitle:
-      'Quatro projetos conceituais, cada um com uma demonstração interativa que roda no navegador com dados fictícios.',
+      'Cases baseados em projetos reais, descritos de forma anonimizada, com telas recriadas a partir de dados sintéticos.',
     viewAllProjects: 'Ver todos os projetos',
     ctaTitle: 'Vamos conversar?',
     ctaText: 'Estou aberto a oportunidades profissionais e conversas sobre projetos.',
@@ -37,12 +37,12 @@ export const pt = {
   projectCard: {
     viewDetails: 'Ver detalhes',
     exploreDemo: 'Explorar demonstração',
-    conceptual: 'Projeto demonstrativo',
+    conceptual: 'Case anonimizado',
   },
   projects: {
     title: 'Projetos',
     subtitle:
-      'Projetos conceituais com demonstrações interativas. Todos os dados exibidos são fictícios.',
+      'Cases baseados em projetos reais, apresentados de forma anonimizada. As telas são recriadas com dados sintéticos e algumas têm demonstração interativa.',
     filtersLabel: 'Filtros de projetos',
     category: 'Categoria',
     technology: 'Tecnologia',
@@ -61,12 +61,15 @@ export const pt = {
     technologies: 'Tecnologias utilizadas',
     architecture: 'Arquitetura simplificada',
     features: 'Funcionalidades',
-    gallery: 'Galeria de imagens',
-    thumbnails: 'Selecionar imagem',
+    gallery: 'Telas do projeto',
+    screensNote: 'Telas recriadas com dados sintéticos; não são capturas de sistemas reais.',
+    anonymizedNote:
+      'Case baseado em um projeto real, descrito de forma anonimizada: sem nomes de órgãos ou sistemas internos, sem dados e sem regras de negócio reais.',
+    thumbnails: 'Selecionar tela',
     challenges: 'Desafios técnicos',
     outcomes: 'Resultados qualitativos',
     outcomesNote:
-      'Resultados conceituais de um projeto demonstrativo; não representam métricas reais.',
+      'Descrição qualitativa; nenhuma métrica ou dado real é divulgado.',
     code: 'Trecho de código genérico',
     codeNote: 'Exemplo genérico escrito para este portfólio, sem relação com código de terceiros.',
     copyCode: 'Copiar código',
@@ -156,7 +159,7 @@ export const pt = {
     linkedinLabel: 'LinkedIn (abre em nova aba)',
     whatsappLabel: 'WhatsApp (abre em nova aba)',
     demoNotice:
-      'Os projetos exibidos são demonstrativos e utilizam exclusivamente dados fictícios.',
+      'Os projetos são apresentados de forma anonimizada; telas e demonstrações usam exclusivamente dados fictícios.',
     rights: 'Todos os direitos reservados.',
   },
   notFound: {
