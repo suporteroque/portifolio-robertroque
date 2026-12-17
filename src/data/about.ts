@@ -9,13 +9,13 @@ export const aboutParagraphs: Localized<string[]> = {
     'Sou Robert Martins Roque, profissional de tecnologia da informação com mais de 15 anos de experiência, atuando em atendimento a clientes internos e externos, service desk, administração de servidores Linux e Windows, redes físicas e lógicas e manutenção de computadores e notebooks.',
     'Formado em Análise e Desenvolvimento de Sistemas, hoje atuo com análise de dados, desenvolvimento de aplicativos e automações para a melhoria de processos internos, utilizando Python e suas bibliotecas, consultas em PostgreSQL, painéis em Power BI e recursos de inteligência artificial.',
     'Também sou professor no curso técnico em Informática desde 2016, ensinando lógica e linguagens de programação, desenvolvimento web, segurança de sistemas e análise de dados.',
-    'Neste portfólio apresento cases baseados em projetos reais, descritos de forma anonimizada e com telas recriadas a partir de dados fictícios, para demonstrar minha forma de pensar arquitetura, automação e qualidade de código.',
+    'Neste portfólio, mostro como desenvolvo sistemas e automações, da arquitetura à interface. Você pode conhecer as telas do SISDAPE e do Jeton e experimentar demonstrações com dados fictícios.',
   ],
   en: [
     "I'm Robert Martins Roque, an information technology professional with over 15 years of experience in internal and external customer support, service desk, Linux and Windows server administration, physical and logical networks and computer maintenance.",
     'With a degree in Systems Analysis and Development, I now work with data analysis, application development and automation to improve internal processes, using Python and its libraries, PostgreSQL queries, Power BI dashboards and artificial intelligence tools.',
     'I have also been a teacher in a technical IT course since 2016, teaching programming logic and languages, web development, systems security and data analysis.',
-    'In this portfolio I present cases based on real projects, described anonymously and with screens recreated from fictitious data, to show how I approach architecture, automation and code quality.',
+    'This portfolio shows how I build systems and automations, from architecture to interface. You can explore screenshots of SISDAPE and Jeton and try demos with fictional data.',
   ],
 }
 

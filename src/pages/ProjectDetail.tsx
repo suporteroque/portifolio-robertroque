@@ -32,6 +32,12 @@ export default function ProjectDetail() {
   const previous = projects[(index - 1 + projects.length) % projects.length]
   const next = projects[(index + 1) % projects.length]
   const Icon = project.icon
+  const hasCaptures = Boolean(project.captures?.length)
+  const gallery = (
+    <Section id="galeria" title={t.detail.gallery} subtitle={hasCaptures ? undefined : t.detail.screensNote}>
+      <ScreenGallery key={project.slug} screens={project.screens} captures={project.captures} />
+    </Section>
+  )
   const demos = (project.demos ?? []).flatMap((slug) => {
     const entry = demoRegistry[slug]
     return entry ? [{ slug, title: entry.title[locale] }] : []
@@ -47,7 +53,7 @@ export default function ProjectDetail() {
           <ArrowLeft size={16} aria-hidden="true" />
           {t.detail.back}
         </Link>
-        <div className="mt-6 flex items-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <span
             aria-hidden="true"
             className="grid h-12 w-12 place-items-center rounded-xl bg-linear-to-br from-cyan-400/20 to-violet-500/20 text-cyan-600 dark:text-cyan-300"
@@ -57,14 +63,14 @@ export default function ProjectDetail() {
           <p className="font-mono text-xs tracking-wide text-cyan-700 uppercase dark:text-cyan-300">
             {project.categoryLabel[locale]}
           </p>
-          <Badge>{t.projectCard.conceptual}</Badge>
+          <Badge>{hasCaptures ? t.detail.captures : t.projectCard.conceptual}</Badge>
         </div>
         <h1 className="animate-fade-up mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
           <span className="text-gradient">{project.title[locale]}</span>
         </h1>
         <p className="mt-4 max-w-3xl text-slate-600 dark:text-slate-400">{project.summary[locale]}</p>
         <p className="mt-4 max-w-3xl rounded-xl border border-cyan-500/30 bg-cyan-500/5 px-4 py-3 text-sm text-slate-700 dark:text-slate-300">
-          {t.detail.anonymizedNote}
+          {hasCaptures ? t.detail.captureNote : t.detail.anonymizedNote}
         </p>
         {demos.length > 0 && (
           <div className="mt-8 flex flex-wrap gap-3">
@@ -78,6 +84,7 @@ export default function ProjectDetail() {
         )}
       </Container>
 
+      {hasCaptures && gallery}
       <Section id="contexto" title={t.detail.context}>
         <div className="grid gap-4 md:grid-cols-2">
           <Card>
@@ -135,9 +142,7 @@ export default function ProjectDetail() {
         </ul>
       </Section>
 
-      <Section id="galeria" title={t.detail.gallery} subtitle={t.detail.screensNote}>
-        <ScreenGallery key={project.slug} screens={project.screens} />
-      </Section>
+      {!hasCaptures && gallery}
 
       <Section id="desafios" title={t.detail.challenges}>
         <ul className="grid gap-4 md:grid-cols-3">

@@ -1,4 +1,7 @@
 import { Bot } from 'lucide-react'
+import menu from '@/assets/projects/automacoes.png'
+import jeton from '@/assets/projects/jeton.png'
+import spreadsheets from '@/assets/projects/planilhas.png'
 import { l, ls } from '@/data/projects/helpers'
 import type { Project } from '@/types/project'
 
@@ -6,11 +9,11 @@ export const adminAutomation: Project = {
   slug: 'automacao-processamento-administrativo',
   category: 'automation',
   icon: Bot,
-  title: l('Automação de Processamento Administrativo', 'Administrative Processing Automation'),
+  title: l('Jeton — Automação de processos', 'Jeton — Process automation'),
   categoryLabel: l('Automação', 'Automation'),
   summary: l(
-    'Suíte de automações que extrai dados de documentos PDF, cria demandas em um portal web e acompanha o processamento em sistemas legados, com interface própria para executar e monitorar.',
-    'Suite of automations that extracts data from PDF documents, creates requests in a web portal and follows processing in legacy systems, with its own interface to run and monitor.',
+    'Automações em Python com Playwright e Selenium para extrair dados de PDFs, preencher formulários na web e acompanhar cada execução em uma interface NiceGUI.',
+    'Python automations using Playwright and Selenium to fill out web forms with data extracted from PDFs. A NiceGUI interface tracks each run.',
   ),
   technologies: ['Python', 'Playwright', 'Selenium', 'PyMuPDF', 'NiceGUI', 'openpyxl', 'Pandas'],
   problem: l(
@@ -45,6 +48,26 @@ export const adminAutomation: Project = {
       'Ambiguous cases stopped for manual review',
     ],
   ),
+  captures: [
+    {
+      id: 'automacoes',
+      src: menu,
+      caption: l('Menu de automações', 'Automation menu'),
+      alt: l('Menu com as opções Automação Jeton e Casos especiais', 'Menu with the Jeton automation and special cases options'),
+    },
+    {
+      id: 'jeton',
+      src: jeton,
+      caption: l('Processamento de PDFs', 'PDF processing'),
+      alt: l('Jeton pronto para iniciar a extração de PDFs, com os campos de acesso vazios', 'Jeton ready to extract PDF data, with empty sign-in fields'),
+    },
+    {
+      id: 'planilhas',
+      src: spreadsheets,
+      caption: l('Casos especiais', 'Special cases'),
+      alt: l('Importação de planilha, controles de simulação e painel de logs', 'Spreadsheet upload, simulation controls and execution logs'),
+    },
+  ],
   screens: [
     {
       id: 'menu',

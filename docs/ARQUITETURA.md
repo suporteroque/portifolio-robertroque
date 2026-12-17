@@ -15,7 +15,7 @@ main.tsx → I18nProvider → BrowserRouter(basename = BASE_URL) → App (rotas)
 | `/` | MainLayout | Home |
 | `/sobre` | MainLayout | Sobre |
 | `/projetos` | MainLayout | Catálogo (filtros em `?categoria=&tecnologia=`) |
-| `/projetos/:slug` | MainLayout | Detalhes do case (telas recriadas, demonstrações relacionadas) |
+| `/projetos/:slug` | MainLayout | Detalhes do case (galeria de capturas revisadas quando disponíveis, ilustrações e demonstrações relacionadas) |
 | `/tecnologias` | MainLayout | Tecnologias |
 | `/contato` | MainLayout | Contato |
 | `/demo/:slug` | DemoLayout | Demonstração interativa |

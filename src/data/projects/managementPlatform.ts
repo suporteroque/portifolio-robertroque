@@ -1,4 +1,8 @@
 import { Layers } from 'lucide-react'
+import checks from '@/assets/projects/conferencias.png'
+import dashboard from '@/assets/projects/dashboard.png'
+import executive from '@/assets/projects/executivo.png'
+import modules from '@/assets/projects/modulos.png'
 import { l, ls } from '@/data/projects/helpers'
 import type { Project } from '@/types/project'
 
@@ -6,7 +10,7 @@ export const managementPlatform: Project = {
   slug: 'plataforma-de-gestao-e-analise',
   category: 'systems',
   icon: Layers,
-  title: l('Plataforma de Gestão e Análise de Pessoal', 'People Management and Analytics Platform'),
+  title: l('SISDAPE — Gestão e análise de pessoal', 'SISDAPE — People management and analytics'),
   categoryLabel: l('Sistemas', 'Systems'),
   summary: l(
     'Sistema web com API em FastAPI, banco PostgreSQL e interface em Streamlit, com módulos de consulta, benefícios, afastamentos, remuneração, previsões e painéis analíticos.',
@@ -31,6 +35,32 @@ export const managementPlatform: Project = {
     ['Painéis e quadros analíticos com filtros', 'Consultas detalhadas com períodos e previsões', 'Módulos de benefícios, afastamentos e remuneração', 'Importações e conferências de dados', 'Controle de acesso e administração', 'Suíte extensa de testes automatizados'],
     ['Dashboards and analytical boards with filters', 'Detailed lookups with periods and forecasts', 'Modules for benefits, leaves and compensation', 'Data imports and checks', 'Access control and administration', 'Extensive automated test suite'],
   ),
+  captures: [
+    {
+      id: 'modulos',
+      src: modules,
+      caption: l('Seleção de módulos', 'Module selection'),
+      alt: l('Tela de entrada do SISDAPE com os módulos de gestão e força de trabalho', 'SISDAPE start screen with management and workforce modules'),
+    },
+    {
+      id: 'conferencias',
+      src: checks,
+      caption: l('Conferência de cadastros', 'Record checks'),
+      alt: l('Pendências por categoria com opções de consulta e exportação', 'Pending checks by category with lookup and export options'),
+    },
+    {
+      id: 'executivo',
+      src: executive,
+      caption: l('Painel executivo', 'Executive overview'),
+      alt: l('Painel com filtros de período, projeções e indicadores por unidade', 'Dashboard with period filters, forecasts and indicators by unit'),
+    },
+    {
+      id: 'dashboard',
+      src: dashboard,
+      caption: l('Dashboard de vínculos', 'Workforce dashboard'),
+      alt: l('Distribuição de vínculos por situação, com cartões e gráficos de barras', 'Workforce breakdown by status with summary cards and bar charts'),
+    },
+  ],
   screens: [
     {
       id: 'painel',

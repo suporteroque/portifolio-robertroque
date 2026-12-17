@@ -31,7 +31,7 @@ export const en: Dictionary = {
     specialtiesSubtitle: 'From scripts to full systems: automation, data and interfaces.',
     featuredTitle: 'Featured projects',
     featuredSubtitle:
-      'Cases based on real projects, described anonymously, with screens recreated from synthetic data.',
+      'See the SISDAPE and Jeton interfaces and explore interactive demos with sample data.',
     viewAllProjects: 'View all projects',
     ctaTitle: "Let's talk?",
     ctaText: 'I am open to professional opportunities and conversations about projects.',
@@ -43,7 +43,7 @@ export const en: Dictionary = {
   },
   projects: {
     title: 'Projects',
-    subtitle: 'Cases based on real projects, presented anonymously. Screens are recreated with synthetic data and some have an interactive demo.',
+    subtitle: 'Explore the systems and automations I built. Projects marked with real screenshots include a gallery on their detail page.',
     filtersLabel: 'Project filters',
     category: 'Category',
     technology: 'Technology',
@@ -63,6 +63,10 @@ export const en: Dictionary = {
     architecture: 'Simplified architecture',
     features: 'Features',
     gallery: 'Project screens',
+    captures: 'Real screenshots',
+    illustrations: 'Illustrations',
+    expand: 'Enlarge in a new tab',
+    captureNote: 'Screenshots of the original interface, edited for privacy. Metrics and charts use fictional data.',
     screensNote: 'Screens recreated with synthetic data; they are not captures of real systems.',
     anonymizedNote:
       'Case based on a real project, described anonymously: no names of agencies or internal systems, and no real data or business rules.',
@@ -157,7 +161,7 @@ export const en: Dictionary = {
     githubLabel: 'GitHub (opens in a new tab)',
     linkedinLabel: 'LinkedIn (opens in a new tab)',
     whatsappLabel: 'WhatsApp (opens in a new tab)',
-    demoNotice: 'Projects are presented anonymously; screens and demos use fictitious data only.',
+    demoNotice: 'Screenshots have been edited for privacy. Demos use fictional data only.',
     rights: 'All rights reserved.',
   },
   notFound: {

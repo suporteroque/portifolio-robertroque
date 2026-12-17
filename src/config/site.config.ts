@@ -14,7 +14,7 @@ export const siteConfig: SiteConfig = {
     linkedin: 'https://www.linkedin.com/in/robert-martins-roque-a045105a/',
     whatsapp: {
       // País + DDD + número, sem espaços ou símbolos.
-      number: '5531971631588',
+      number: '5531972034944',
       messages: {
         pt: 'Olá, Robert! Conheci seu portfólio e gostaria de conversar sobre seus projetos e possíveis oportunidades profissionais.',
         en: "Hello, Robert! I came across your portfolio and would like to talk about your projects and possible professional opportunities.",

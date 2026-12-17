@@ -22,7 +22,9 @@ describe('Catálogo de projetos', () => {
     expect(screen.getByRole('status')).toHaveTextContent('9 projetos encontrados')
     expect(screen.getAllByRole('link', { name: /Ver detalhes:/ })).toHaveLength(9)
     expect(screen.getAllByRole('link', { name: /Explorar demonstração:/ })).toHaveLength(4)
-    expect(screen.getAllByText('Case anonimizado')).toHaveLength(9)
+    expect(screen.getAllByText('Case anonimizado')).toHaveLength(7)
+    expect(screen.getAllByText('Capturas reais')).toHaveLength(2)
+    expect(screen.getByRole('link', { name: /Telas do projeto: Jeton/ })).toHaveAttribute('href', '/projetos/automacao-processamento-administrativo')
   })
 
   it('filtra por categoria e tecnologia, e limpa os filtros', async () => {
@@ -50,10 +52,10 @@ describe('Catálogo de projetos', () => {
 describe('Detalhes do projeto', () => {
   beforeEach(() => localStorage.clear())
 
-  it('exibe todas as seções, o aviso de anonimização e as demonstrações relacionadas', () => {
+  it('exibe todas as seções, o aviso de edição das capturas e as demonstrações relacionadas', () => {
     renderAt('/projetos/plataforma-de-gestao-e-analise')
-    expect(screen.getByRole('heading', { level: 1, name: 'Plataforma de Gestão e Análise de Pessoal' })).toBeInTheDocument()
-    expect(screen.getByText(/descrito de forma anonimizada/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /SISDAPE/ })).toBeInTheDocument()
+    expect(screen.getByText(/Capturas da interface original/)).toBeInTheDocument()
     for (const name of [
       'Contexto e solução',
       'Tecnologias utilizadas',
@@ -75,10 +77,34 @@ describe('Detalhes do projeto', () => {
     expect(screen.getByRole('heading', { level: 1, name: /Terminal Legado/ })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Explorar demonstração/ })).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Experimente a demonstração' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Capturas reais' })).not.toBeInTheDocument()
+    expect(screen.getByText(/Telas recriadas com dados sintéticos/)).toBeInTheDocument()
   })
 
-  it('troca a tela da galeria pelos botões de legenda', async () => {
+  it.each([
+    ['plataforma-de-gestao-e-analise', 4, 'Dashboard de vínculos'],
+    ['automacao-processamento-administrativo', 3, 'Casos especiais'],
+  ])('abre as capturas de %s antes das ilustrações e amplia a imagem selecionada', async (slug, count, last) => {
+    renderAt(`/projetos/${slug}`)
+    const gallery = within(screen.getByRole('region', { name: 'Telas do projeto' }))
+    const thumbnails = gallery.getByRole('list', { name: 'Selecionar tela' })
+    expect(within(thumbnails).getAllByRole('button')).toHaveLength(count)
+    const first = gallery.getByRole('img').getAttribute('src')
+    await userEvent.click(gallery.getByRole('button', { name: last }))
+    const selected = gallery.getByRole('img').getAttribute('src')
+    expect(selected).not.toBe(first)
+    const zoom = gallery.getByRole('link', { name: /Ampliar em nova aba/ })
+    expect(zoom).toHaveAttribute('href', selected)
+    expect(zoom).toHaveAttribute('target', '_blank')
+    await userEvent.click(gallery.getByRole('button', { name: 'Ilustrações' }))
+    expect(gallery.queryByRole('link')).not.toBeInTheDocument()
+    await userEvent.click(gallery.getByRole('button', { name: 'Capturas reais' }))
+    expect(gallery.getByRole('img')).toHaveAttribute('src', first)
+  })
+
+  it('troca a ilustração da galeria pelos botões de legenda', async () => {
     renderAt('/projetos/plataforma-de-gestao-e-analise')
+    await userEvent.click(screen.getByRole('button', { name: 'Ilustrações' }))
     expect(screen.getByText('Indicadores e evolução mensal (dados fictícios)', { selector: 'figcaption' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Tabela interativa com filtros laterais' }))
     expect(screen.getByText('Tabela interativa com filtros laterais', { selector: 'figcaption' })).toBeInTheDocument()

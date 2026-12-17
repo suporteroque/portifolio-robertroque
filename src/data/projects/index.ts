@@ -11,10 +11,7 @@ import type { Project } from '@/types/project'
 
 export type { Project, ProjectCategoryId } from '@/types/project'
 
-/**
- * Cases baseados em projetos reais, descritos de forma anonimizada: sem nomes de órgãos, sistemas internos,
- * dados, regras de negócio ou código institucional. As telas são recriadas com dados sintéticos.
- */
+/** Projetos sem dados de produção ou referências a instituições. */
 export const projects: Project[] = [
   adminAutomation,
   managementPlatform,

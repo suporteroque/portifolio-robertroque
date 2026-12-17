@@ -31,7 +31,7 @@ describe('App', () => {
   it('lista os 4 cases em destaque na Home, com link para os detalhes', () => {
     renderAt('/')
     expect(screen.getByRole('heading', { level: 2, name: 'Projetos em destaque' })).toBeInTheDocument()
-    const detail = screen.getByRole('link', { name: /Ver detalhes: Automação de Processamento Administrativo/ })
+    const detail = screen.getByRole('link', { name: /Ver detalhes: Jeton/ })
     expect(detail).toHaveAttribute('href', '/projetos/automacao-processamento-administrativo')
     expect(screen.getAllByRole('link', { name: /Ver detalhes:/ })).toHaveLength(4)
   })

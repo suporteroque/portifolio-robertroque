@@ -9,12 +9,18 @@ export interface ArchitectureStep {
   description: Localized
 }
 
-interface ScreenBase {
+interface GalleryItem {
   id: string
-  /** Título da "janela" (texto genérico, sem nomes reais). */
-  windowTitle: Localized
   caption: Localized
   alt: Localized
+}
+
+export interface ProjectCapture extends GalleryItem {
+  src: string
+}
+
+interface ScreenBase extends GalleryItem {
+  windowTitle: Localized
 }
 
 export interface TerminalScreen extends ScreenBase {
@@ -64,7 +70,8 @@ export interface Project {
   solution: Localized
   architecture: ArchitectureStep[]
   features: Localized<string[]>
-  /** Telas recriadas com dados sintéticos (nenhuma captura real). */
+  /** Somente cópias revisadas. A primeira é a capa do projeto. */
+  captures?: ProjectCapture[]
   screens: Screen[]
   challenges: Localized<string[]>
   /** Resultados conceituais e qualitativos; nunca métricas reais. */

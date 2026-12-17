@@ -29,7 +29,7 @@ export const pt = {
     specialtiesSubtitle: 'Do script ao sistema completo: automação, dados e interfaces.',
     featuredTitle: 'Projetos em destaque',
     featuredSubtitle:
-      'Cases baseados em projetos reais, descritos de forma anonimizada, com telas recriadas a partir de dados sintéticos.',
+      'Veja as interfaces do SISDAPE e do Jeton e explore as demonstrações com dados fictícios.',
     viewAllProjects: 'Ver todos os projetos',
     ctaTitle: 'Vamos conversar?',
     ctaText: 'Estou aberto a oportunidades profissionais e conversas sobre projetos.',
@@ -42,7 +42,7 @@ export const pt = {
   projects: {
     title: 'Projetos',
     subtitle:
-      'Cases baseados em projetos reais, apresentados de forma anonimizada. As telas são recriadas com dados sintéticos e algumas têm demonstração interativa.',
+      'Conheça os sistemas e automações que desenvolvi. Os projetos com capturas reais trazem uma galeria nos detalhes.',
     filtersLabel: 'Filtros de projetos',
     category: 'Categoria',
     technology: 'Tecnologia',
@@ -62,6 +62,10 @@ export const pt = {
     architecture: 'Arquitetura simplificada',
     features: 'Funcionalidades',
     gallery: 'Telas do projeto',
+    captures: 'Capturas reais',
+    illustrations: 'Ilustrações',
+    expand: 'Ampliar em nova aba',
+    captureNote: 'Capturas da interface original, editadas para preservar a privacidade. Os indicadores e gráficos usam dados fictícios.',
     screensNote: 'Telas recriadas com dados sintéticos; não são capturas de sistemas reais.',
     anonymizedNote:
       'Case baseado em um projeto real, descrito de forma anonimizada: sem nomes de órgãos ou sistemas internos, sem dados e sem regras de negócio reais.',
@@ -159,7 +163,7 @@ export const pt = {
     linkedinLabel: 'LinkedIn (abre em nova aba)',
     whatsappLabel: 'WhatsApp (abre em nova aba)',
     demoNotice:
-      'Os projetos são apresentados de forma anonimizada; telas e demonstrações usam exclusivamente dados fictícios.',
+      'As capturas foram editadas para preservar a privacidade. As demonstrações usam apenas dados fictícios.',
     rights: 'Todos os direitos reservados.',
   },
   notFound: {

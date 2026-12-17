@@ -7,8 +7,8 @@ Prioridade absoluta do projeto: nada de informação institucional, pessoal de t
 - Repositório **novo e isolado**: não contém histórico, arquivos ou código de outros projetos, e os projetos originais não foram modificados.
 - **Dados 100% sintéticos**, gerados por código (`demos/*/data.ts`, `utils/random.ts`), com nomes óbvios como "Registro 001". Não há dados reais anonimizados.
 - **Sem backend, sem credenciais, sem `.env`.** O frontend não guarda segredos; o Formspree (opcional) usa um endpoint público.
-- **Telas**: nenhuma captura de sistema real. As telas dos cases são **recriadas em código** (`components/projects/ScreenMock.tsx`) a partir de especificações com dados sintéticos (`data/projects/*.ts`). Se um dia forem usadas capturas reais, devem ser revisadas e anonimizadas pelo próprio autor antes de entrar no repositório.
-- **Cases anonimizados**: descrevem a arquitetura e as tecnologias de trabalhos reais de forma genérica ("sistema legado", "portal web interno"), sem nomes de órgãos, sistemas internos, regras de negócio ou números reais. Os trechos de código são exemplos escritos para o portfólio. Um teste automatizado (`data/data.test.ts`) bloqueia termos institucionais nos textos dos cases.
+- **Telas**: SISDAPE e Jeton usam cópias editadas de capturas reais, separadas das ilustrações em código (`components/projects/ScreenMock.tsx`). Mantenha os originais fora do repositório. Remova dos pixels logotipos institucionais, outros sistemas, usuários, perfis e identificadores. Substitua números, datas, gráficos e proporções por exemplos sintéticos identificados. Exporte um PNG sem metadados; não use desfoque nem sobreposição por CSS.
+- **Cases**: apenas SISDAPE e Jeton usam nomes autorizados. Os demais são apresentados de forma genérica. Os trechos de código são exemplos escritos para o portfólio. Um teste automatizado (`data/data.test.ts`) bloqueia termos institucionais nos textos dos cases.
 - O resumo profissional não cita órgãos, instituições, cargos internos nem dados funcionais.
 
 ## O que é proibido no repositório
@@ -40,4 +40,4 @@ git diff --staged # conferir conteúdo
 
 ## Limitações
 
-A varredura automatizada é uma rede de proteção, não garantia: revise sempre o conteúdo manualmente antes de publicar.
+A varredura não lê o conteúdo visual dos PNGs. Revise cada imagem em tamanho integral, inclusive as miniaturas e os arquivos gerados no build, e confirme a autorização do titular antes de publicar.
